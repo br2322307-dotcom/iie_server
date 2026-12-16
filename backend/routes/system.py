@@ -148,6 +148,12 @@ def health():
     return {"status": "success", "message": "Backend is running!"}, 200
 
 
+@system_bp.route("/favicon.ico", methods=["GET"])
+@system_bp.route("/favicon.png", methods=["GET"])
+def favicon():
+    return "", 204
+
+
 @system_bp.route("/")
 def web():
     return render_template("index.html")
